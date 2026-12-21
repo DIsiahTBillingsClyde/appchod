@@ -1,0 +1,16 @@
+name: Report a content-pack entry
+description: An insult, quote, swear or other built-in entry crosses a line
+labels: [content]
+body:
+  - type: input
+    id: entry
+    attributes:
+      label: The entry (copy it here)
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it should be changed or removed
+    validations:
+      required: true

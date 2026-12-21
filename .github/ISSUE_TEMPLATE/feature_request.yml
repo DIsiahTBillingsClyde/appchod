@@ -1,0 +1,14 @@
+name: Idea
+description: Suggest a new feature or a new weird way to communicate
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Could it be misused? How would we prevent that?
