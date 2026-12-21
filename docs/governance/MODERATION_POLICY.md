@@ -6,10 +6,13 @@ Appchod chats are private and end-to-end encrypted, so moderators **cannot** rea
 
 | Action | Effect |
 |---|---|
-| Mute | Stop notifications from a chat |
-| Block | That person can't message, invite or find you |
-| Report | Sends moderators the messages **you** choose, the sender's username and your note |
+| Block | The server stops delivering that person's messages and friend requests to you (Matrix ignore). Undo any time from the chat menu |
+| Report | Sends moderators the messages **you** choose (your phone copies their text into the report), the sender's username and your note |
 | Turn off spicy mode | Real swears are hidden and spicy messages blur, for that chat |
+
+### How reports reach moderators
+
+Reports arrive in Synapse's report tables (`GET /_synapse/admin/v1/user_reports`). The reason field starts with `[Appchod report v1]`, then the reporter's note, then one line per reported message: its event ID, kind and text. Moderators check the event IDs exist, decide, and delete the report through the admin API once the case has been closed for 180 days ([DATA_MAP.md](DATA_MAP.md)). See [server/DEPLOY.md](../../server/DEPLOY.md) for the admin commands.
 
 ## 2. Response times
 

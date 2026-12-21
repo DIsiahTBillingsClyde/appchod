@@ -33,8 +33,23 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
 
-      - name: Unit tests (includes content-pack safety checks)
+      # A throwaway Synapse with the production config template (server/), so the account API
+      # tests (sign-up with invite code, report, erase) run against the real thing.
+      - name: Start a local Synapse for integration tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/synapse"
+          "$RUNNER_TEMP/synapse/bin/pip" install --quiet "matrix-synapse==1.166.0"
+          server/dev/run-local-synapse.sh "$RUNNER_TEMP/synapse-data" "$RUNNER_TEMP/synapse/bin/python"
+          echo "APPCHOD_TEST_HOMESERVER=http://127.0.0.1:8008" >> "$GITHUB_ENV"
+          echo "APPCHOD_TEST_INVITE_TOKEN=$(cat "$RUNNER_TEMP/synapse-data/registration_token")" >> "$GITHUB_ENV"
+
+      - name: Unit and integration tests (includes content-pack safety checks)
         run: ./gradlew :app:testDebugUnitTest
+
+      - name: Fail if the integration tests were skipped
+        run: |
+          f=app/build/test-results/testDebugUnitTest/TEST-app.appchod.account.AccountApiIntegrationTest.xml
+          grep -q 'skipped="0"' "$f" || { echo "Integration tests were skipped"; exit 1; }
 
       - name: Lint
         run: ./gradlew :app:lintDebug

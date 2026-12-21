@@ -19,13 +19,15 @@ Appchod is operated by [OPERATOR NAME], [ADDRESS] ("we"). We are the data contro
 |---|---|---|---|
 | Username and display name | So friends can find and recognise you | Performing our contract with you | Until you delete your account |
 | Password (stored only as a secure hash) | Sign-in | Contract | Until you delete your account |
-| Recovery email (optional) | Password reset | Your consent | Until you remove it |
-| Confirmation that you're 18+ (not your birth date) | Age requirement | Legal obligation | Until you delete your account |
+| Confirmation that you're 18+ (not your birth date), kept on your phone | Age requirement | Legal obligation | Until you reinstall the app |
 | Encrypted messages and their delivery data (sender, chat, time) | Delivering messages | Contract | 90 days on our server |
-| IP address and device type in server logs | Security and abuse prevention | Our legitimate interest in keeping the service safe | 14 days |
-| Reports you send | Handling abuse | Legitimate interest and legal obligation | 180 days after the case closes |
+| IP address and device type | Security and abuse prevention | Our legitimate interest in keeping the service safe | 14 days |
+| Reports you send, including the text of the messages you choose to report | Handling abuse | Legitimate interest and legal obligation | 180 days after the case closes |
+| Your friend requests, blocks, and whether you switched spicy mode on in a chat (not encrypted) | Running those features | Contract | Until you change them or delete your account |
 
 GIF searches are sent to [GIF PROVIDER] through our server, which removes your IP address and keeps no logs.
+
+We don't ask for an email address or phone number. That also means we can't reset a forgotten password.
 
 ## Who we share data with
 - [SERVER HOST], which runs our servers under a data processing agreement.

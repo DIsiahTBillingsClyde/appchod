@@ -52,6 +52,7 @@ import app.appchod.chat.Friend
 import app.appchod.chat.ME
 import app.appchod.chat.Message
 import app.appchod.chat.MessageKind
+import app.appchod.chat.FriendRequest
 import app.appchod.chat.SpicyStatus
 import app.appchod.chat.Sticker
 import app.appchod.packs.StickerAnimation
@@ -64,12 +65,13 @@ fun ChatScreen(
     onBack: () -> Unit,
     onToggleSpicy: () -> Unit,
     onToggleBlock: () -> Unit,
-    onReport: (List<Long>, String) -> Unit,
+    onReport: (List<String>, String) -> Unit,
+    onAnswerRequest: (Boolean) -> Unit = {},
     composer: @Composable () -> Unit,
 ) {
     val c = Appchod.colors
     val listState = rememberLazyListState()
-    val revealed = remember { mutableStateListOf<Long>() }
+    val revealed = remember { mutableStateListOf<String>() }
     var reportTarget by remember { mutableStateOf<List<Message>?>(null) }
 
     LaunchedEffect(messages.size, typing) {
@@ -104,7 +106,21 @@ fun ChatScreen(
             }
             if (typing) item { TypingBubble() }
         }
-        if (friend.blocked) {
+        if (friend.request == FriendRequest.INCOMING) {
+            Column(Modifier.fillMaxWidth().background(c.card).padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text("${friend.handle} wants to be friends. They can't message you until you accept.", color = c.ink, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    InkButton("Accept", onClick = { onAnswerRequest(true) }, background = c.mint, textColor = c.onAccent, modifier = Modifier.weight(1f))
+                    InkButton("Decline", onClick = { onAnswerRequest(false) }, modifier = Modifier.weight(1f))
+                }
+            }
+        } else if (friend.request == FriendRequest.OUTGOING) {
+            Text(
+                "Friend request sent. You can chat once ${friend.handle} accepts.",
+                modifier = Modifier.fillMaxWidth().background(c.card).padding(16.dp),
+                color = c.muted, textAlign = TextAlign.Center,
+            )
+        } else if (friend.blocked) {
             Text(
                 "You blocked ${friend.name.substringBefore(' ')}. Unblock from the menu to chat again.",
                 modifier = Modifier.fillMaxWidth().background(c.card).padding(16.dp),
@@ -223,6 +239,21 @@ private fun Bubble(m: Message, mine: Boolean) {
             m.text,
             modifier = Modifier.rotate(if (mine) 1.2f else -1.2f).inked(bg, c.ink, c.shadow).padding(14.dp),
             color = fg, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold,
+        )
+        MessageKind.NORMIE -> Text(
+            if (mine) "📵 You tried to talk normally" else "📵 Tried to talk normally. Appchod hid it.",
+            modifier = Modifier.inked(c.card, c.ink, c.shadow).padding(14.dp),
+            color = c.muted, fontWeight = FontWeight.Bold, fontStyle = FontStyle.Italic,
+        )
+        MessageKind.BLOCKED -> Text(
+            "🚫 Message hidden" + (m.detail?.let { ": $it" } ?: ""),
+            modifier = Modifier.inked(c.card, c.ink, c.shadow).padding(14.dp),
+            color = c.muted, fontWeight = FontWeight.Bold,
+        )
+        MessageKind.LOCKED -> Text(
+            "🔒 Locked. This phone doesn't have the key for this message yet.",
+            modifier = Modifier.inked(c.card, c.ink, c.shadow).padding(14.dp),
+            color = c.muted, fontWeight = FontWeight.Bold,
         )
         MessageKind.MADLIB, MessageKind.REMIX -> Column(Modifier.inked(if (mine) c.mint else c.card, c.ink, c.shadow).padding(14.dp)) {
             Label(if (m.kind == MessageKind.REMIX) "AI remix · ${m.detail ?: ""}" else "Mad lib")

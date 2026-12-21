@@ -4,14 +4,26 @@ import app.appchod.packs.StickerAnimation
 
 const val ME = "me"
 
-enum class MessageKind { STICKER, QUOTE, INSULT, SWEAR, EMOJI, MADLIB, REMIX }
+enum class MessageKind {
+    STICKER, QUOTE, INSULT, SWEAR, EMOJI, MADLIB, REMIX,
+
+    /** Plain text sent from another Matrix app. Shown as "📵 tried to talk normally", never as text. */
+    NORMIE,
+
+    /** An Appchod message that broke the rules (filtered or malformed). [Message.detail] says why. */
+    BLOCKED,
+
+    /** Encrypted message this phone can't read (yet). */
+    LOCKED,
+}
 
 /**
  * One message. There is no "plain text" kind: every message is one of the weird kinds.
  * [detail] holds the quote's attribution, the emoji riddle's meaning or the remix style.
  */
 data class Message(
-    val id: Long,
+    /** Matrix event ID (or a local transaction ID until the server confirms it). */
+    val id: String,
     val senderId: String,
     val kind: MessageKind,
     val text: String,
@@ -40,11 +52,22 @@ data class Friend(
     val spicy: SpicyConsent = SpicyConsent(),
     val blocked: Boolean = false,
     val isDemo: Boolean = true,
+    val request: FriendRequest = FriendRequest.NONE,
 )
+
+enum class FriendRequest {
+    NONE,
+
+    /** They invited you. Nothing of theirs is shown until you accept. */
+    INCOMING,
+
+    /** You invited them and they haven't accepted yet. */
+    OUTGOING,
+}
 
 /**
  * Spicy mode is on in a chat only while every member has switched it on (SPEC.md section 5).
- * In M2 each member's choice is stored in Matrix room account data.
+ * Each member's choice is a Matrix state event (see `SpicyWire`).
  */
 data class SpicyConsent(val mine: Boolean = false, val theirs: Boolean = false) {
     val active: Boolean get() = mine && theirs

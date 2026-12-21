@@ -8,19 +8,23 @@ A chat app for friends where **talking normally is banned**. Say it with a GIF, 
 - 🔞 Adults only (18+)
 - 🆓 Free and open source (GPL-3.0-or-later); distributed on GitHub Releases and F-Droid
 
-> **Status: early development (milestone M1).** Not ready for real use yet. See the [roadmap](docs/SPEC.md#3-features-by-milestone).
+> **Status: early development (milestone M2).** Not ready for real use yet. The Matrix code has not yet been run on a real phone. See the [roadmap](docs/SPEC.md#3-features-by-milestone).
 
-## What works today (milestone M1)
+## What works today (milestone M2)
 
 - 18+ age gate (stores only that you passed, never your birth date)
-- Simulated friends who reply with stickers, roasts, quotes and swears
+- Accounts on an Appchod server: sign up with an invite code, username and password. No email or phone number
+- Friend requests by username or invite link, shared through Android's share sheet
+- End-to-end encrypted 1:1 chats over Matrix
 - The full message drawer: stickers, quotes, insults, swears, emoji riddles, mad libs and preset remixes
-- 🌶 Spicy mode with mutual consent; spicy messages blur until tapped when it's off
-- On-device safety filter for remixes and mad libs (blocks hate, threats and, outside spicy mode, swearing)
-- Long-press to report, block from the chat menu (recorded on the phone for now)
-- No internet permission at all yet: nothing leaves your phone
+- 🌶 Spicy mode with mutual consent, synced between phones; spicy messages blur until tapped when it's off
+- On-device safety filter on what you send, and again on what you receive
+- Block, and report to your server's moderators (you choose which messages to share)
+- Sign out (wipes the phone) and delete your account (erases what you sent from the server)
+- A demo with pretend friends, no account needed
+- The only permission is internet access
 
-Real accounts and end-to-end encrypted chat over Matrix come in M2.
+To run your own server, see [server/DEPLOY.md](server/DEPLOY.md).
 
 ## Build it
 
@@ -30,7 +34,15 @@ You need JDK 21 and the Android SDK with platform `android-37.2`.
 ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Install it with `adb install` or by copying it to your phone.
+To also run the account integration tests against a throwaway local Synapse (needs Python 3):
+
+```bash
+python3 -m venv /tmp/syn && /tmp/syn/bin/pip install matrix-synapse==1.166.0
+server/dev/run-local-synapse.sh /tmp/syn-data /tmp/syn/bin/python
+APPCHOD_TEST_HOMESERVER=http://127.0.0.1:8008 APPCHOD_TEST_INVITE_TOKEN=$(cat /tmp/syn-data/registration_token) ./gradlew :app:testDebugUnitTest
+```
+
+There is one APK per CPU type in `app/build/outputs/apk/debug/`; most phones need `app-arm64-v8a-debug.apk`. Install it with `adb install` or by copying it to your phone.
 
 ## Documentation
 

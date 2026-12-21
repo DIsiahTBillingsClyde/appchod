@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Security notes:
-  - No INTERNET permission yet: milestone M1 works fully offline. M2 adds it for Matrix.
+  - INTERNET is the only permission. No contacts, location, camera, microphone or storage.
+  - Talks only to the homeserver the person types in, over HTTPS.
   - App data is excluded from cloud backup and device-to-device transfer.
   - Cleartext (http://) traffic is forbidden by network_security_config.
 -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="false"
@@ -20,10 +23,18 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:launchMode="singleTop"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Friend links: appchod://add/@user:server. Only prefills the add-friend box. -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="appchod" android:host="add" />
             </intent-filter>
         </activity>
     </application>
