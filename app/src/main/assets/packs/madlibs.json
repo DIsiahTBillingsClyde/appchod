@@ -1,0 +1,36 @@
+{
+  "id": "madlibs-core",
+  "kind": "madlib",
+  "name": "Mad libs",
+  "templates": [
+    {
+      "template": "You absolute {adj} {noun}.",
+      "slots": {
+        "adj": ["soggy", "feral", "decaffeinated", "unseasoned", "bootleg", "haunted"],
+        "noun": ["waffle", "traffic cone", "potato", "goose", "spreadsheet", "doorknob"]
+      }
+    },
+    {
+      "template": "I would rather {verb} a {noun} than {verb2} with you.",
+      "slots": {
+        "verb": ["lick", "marry", "adopt", "fight", "duel"],
+        "noun": ["cactus", "raccoon", "printer", "pigeon", "jellyfish"],
+        "verb2": ["argue", "agree", "share fries", "go hiking", "play board games"]
+      }
+    },
+    {
+      "template": "Breaking news: local {noun} is {adj} again.",
+      "slots": {
+        "noun": ["menace", "legend", "gremlin", "disaster", "icon"],
+        "adj": ["wrong", "late", "hungry", "dramatic", "unhinged"]
+      }
+    },
+    {
+      "template": "My {noun} has more {thing} than you.",
+      "slots": {
+        "noun": ["houseplant", "toaster", "left shoe", "grandma's cat", "sourdough starter"],
+        "thing": ["rizz", "ambition", "brain cells", "personality", "drip"]
+      }
+    }
+  ]
+}

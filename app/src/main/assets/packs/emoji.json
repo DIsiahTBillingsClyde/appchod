@@ -1,0 +1,19 @@
+{
+  "id": "emoji-core",
+  "kind": "emoji",
+  "name": "Emoji riddles",
+  "entries": [
+    {"text": "🍝👋😤", "meaning": "I'm leaving, I'm hungry, I'm mad"},
+    {"text": "👀➡️🚪", "meaning": "I'm out"},
+    {"text": "🧠❌", "meaning": "Brain not found"},
+    {"text": "🫵🤡🎪", "meaning": "You're the whole circus"},
+    {"text": "☕🐸👀", "meaning": "Just sipping"},
+    {"text": "📉📉📉", "meaning": "Your stocks"},
+    {"text": "🐐🫡", "meaning": "GOAT, respect"},
+    {"text": "🗑️🔥", "meaning": "Dumpster fire"},
+    {"text": "🥲👍", "meaning": "Fine. Totally fine."},
+    {"text": "🛌💤🙅", "meaning": "Not today"},
+    {"text": "🍕❓", "meaning": "Pizza?"},
+    {"text": "🤝😈", "meaning": "Deal, villain"}
+  ]
+}

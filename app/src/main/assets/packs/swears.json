@@ -1,0 +1,21 @@
+{
+  "id": "swears-core",
+  "kind": "swear",
+  "name": "Swears, fake and real",
+  "entries": [
+    {"text": "Fiddlesticks!"},
+    {"text": "Son of a biscuit!"},
+    {"text": "Holy guacamole!"},
+    {"text": "Cheese and crackers!"},
+    {"text": "Shut the front door!"},
+    {"text": "Mother forker!"},
+    {"text": "Great googly moogly!"},
+    {"text": "Oh, sugar honey iced tea."},
+    {"text": "Holy shit!", "spicy": true},
+    {"text": "Well, fuck me sideways.", "spicy": true},
+    {"text": "Damn it all to hell!", "spicy": true},
+    {"text": "What the actual fuck.", "spicy": true},
+    {"text": "Bullshit!", "spicy": true},
+    {"text": "Oh, for fuck's sake.", "spicy": true}
+  ]
+}

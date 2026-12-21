@@ -1,0 +1,19 @@
+{
+  "id": "quotes-core",
+  "kind": "quote",
+  "name": "Quotes, real and otherwise",
+  "entries": [
+    {"text": "I have nothing to declare except my genius.", "by": "Oscar Wilde (attributed)"},
+    {"text": "Fortune favours the bold.", "by": "Latin proverb"},
+    {"text": "I came, I saw, I left you on read.", "by": "Julius Caesar, probably not"},
+    {"text": "Be the change you wish to see. Or don't. I'm not your mom.", "by": "Invented proverb"},
+    {"text": "The unexamined life is not worth living.", "by": "Socrates, in Plato's Apology"},
+    {"text": "Whatever you are, be a good one.", "by": "Often attributed to Abraham Lincoln"},
+    {"text": "Hell is other people.", "by": "Jean-Paul Sartre, No Exit"},
+    {"text": "Patience is a virtue I lack entirely.", "by": "Me, just now"},
+    {"text": "Somewhere, something incredible is waiting to be known. It isn't you.", "by": "Carl Sagan, badly remixed"},
+    {"text": "I think, therefore I am. You don't, therefore you aren't.", "by": "Descartes, remixed"},
+    {"text": "To err is human. To err this often is you.", "by": "Alexander Pope, remixed"},
+    {"text": "Knowledge is power. You are on low battery.", "by": "Francis Bacon, remixed"}
+  ]
+}

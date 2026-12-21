@@ -1,0 +1,23 @@
+{
+  "id": "stickers-core",
+  "kind": "sticker",
+  "name": "Reaction stickers",
+  "stickers": [
+    {"emoji": "🔥", "caption": "This is fine", "animation": "pulse"},
+    {"emoji": "💀", "caption": "I'm dead", "animation": "shake"},
+    {"emoji": "👏", "caption": "Slow clap", "animation": "pulse"},
+    {"emoji": "🙄", "caption": "Eye roll", "animation": "spin"},
+    {"emoji": "🚪", "caption": "*leaves*", "animation": "slide"},
+    {"emoji": "🤡", "caption": "Clown alert", "animation": "bounce"},
+    {"emoji": "🍿", "caption": "Grabs popcorn", "animation": "bounce"},
+    {"emoji": "😤", "caption": "Fuming", "animation": "shake"},
+    {"emoji": "🫡", "caption": "Respect", "animation": "tilt"},
+    {"emoji": "🐸", "caption": "None of my business", "animation": "tilt"},
+    {"emoji": "🧂", "caption": "Salty", "animation": "shake"},
+    {"emoji": "🕺", "caption": "Victory dance", "animation": "tilt"},
+    {"emoji": "🚨", "caption": "Bad take detected", "animation": "spin"},
+    {"emoji": "😭", "caption": "Crying in the club", "animation": "bounce"},
+    {"emoji": "🤌", "caption": "Chef's kiss", "animation": "pulse"},
+    {"emoji": "🦆", "caption": "What the duck", "animation": "slide"}
+  ]
+}

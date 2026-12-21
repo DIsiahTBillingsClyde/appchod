@@ -1,0 +1,22 @@
+{
+  "id": "insults-core",
+  "kind": "insult",
+  "name": "Core roasts",
+  "entries": [
+    {"text": "You absolute walnut."},
+    {"text": "You have the energy of a wet sock."},
+    {"text": "Your WiFi password is probably 'password'."},
+    {"text": "I'd explain it to you, but I left my crayons at home."},
+    {"text": "You're the human version of a participation trophy."},
+    {"text": "Your vibe is a loading screen."},
+    {"text": "You're about as useful as a screen door on a submarine."},
+    {"text": "I've met smarter toasters."},
+    {"text": "You bring everyone so much joy. When you leave."},
+    {"text": "You're a mid-tier side quest."},
+    {"text": "You absolute shitgoblin.", "spicy": true},
+    {"text": "You're a certified dumbass and I mean that lovingly.", "spicy": true},
+    {"text": "Shut your stupid ass up.", "spicy": true},
+    {"text": "You glorious bastard.", "spicy": true},
+    {"text": "Get bent, you clown-shoed prick.", "spicy": true}
+  ]
+}
