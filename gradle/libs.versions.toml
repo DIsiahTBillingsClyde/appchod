@@ -8,7 +8,7 @@ lifecycle = "2.11.1"
 serializationJson = "1.13.0"
 datastore = "1.3.0"
 junit = "4.13.2"
-matrixRustSdk = "26.12.02"
+matrixRustSdk = "26.12.17"
 jna = "5.18.1"
 
 [libraries]
