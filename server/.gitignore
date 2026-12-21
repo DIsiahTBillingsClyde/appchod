@@ -1,0 +1,5 @@
+.env
+secrets/
+synapse/*
+!synapse/homeserver.yaml.template
+!synapse/log.config

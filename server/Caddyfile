@@ -1,0 +1,41 @@
+# Only the Matrix client API, the media API and the well-known files are public.
+# The Synapse admin API (/_synapse/admin) is deliberately NOT forwarded: reach it
+# over an SSH tunnel to the host (see DEPLOY.md).
+{
+	email {$APPCHOD_ADMIN_EMAIL:}
+	servers {
+		protocols h1 h2 h3
+	}
+}
+
+{$APPCHOD_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=63072000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		Content-Security-Policy "default-src 'none'; frame-ancestors 'none'"
+		-Server
+	}
+
+	# Clients find the homeserver from the bare domain.
+	handle /.well-known/matrix/client {
+		header Content-Type application/json
+		header Access-Control-Allow-Origin *
+		respond `{"m.homeserver":{"base_url":"https://{$APPCHOD_DOMAIN}"}}`
+	}
+	# Federation is off, so no /.well-known/matrix/server.
+
+	handle /_matrix/client/* {
+		reverse_proxy synapse:8008
+	}
+	handle /_matrix/media/* {
+		reverse_proxy synapse:8008
+	}
+	# Synapse's own password-reset and consent pages are not used.
+	handle {
+		respond 404
+	}
+}
