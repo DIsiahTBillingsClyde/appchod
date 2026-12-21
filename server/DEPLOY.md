@@ -61,6 +61,8 @@ Dependabot opens pull requests for new image digests. Before merging one, read t
 git pull && docker compose pull && docker compose up -d
 ```
 
+Dependabot never proposes a new **major** Postgres version: those need a dump and restore (`pg_dumpall`, then start the new version on an empty volume and load the dump). Plan that by hand.
+
 Security releases of Synapse should be applied within 72 hours (`docs/governance/INCIDENT_RESPONSE.md`).
 
 ## Testing locally

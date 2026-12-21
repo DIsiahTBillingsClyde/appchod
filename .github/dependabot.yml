@@ -25,3 +25,7 @@ updates:
     # Project rule: only adopt releases that are at least two weeks old.
     cooldown:
       default-days: 14
+    ignore:
+      # A new Postgres major version can't read the old data directory; upgrade by hand (DEPLOY.md).
+      - dependency-name: postgres
+        update-types: ["version-update:semver-major"]
