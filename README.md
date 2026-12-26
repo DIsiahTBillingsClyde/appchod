@@ -26,6 +26,10 @@ A chat app for friends where **talking normally is banned**. Say it with a GIF, 
 
 To run your own server, see [server/DEPLOY.md](server/DEPLOY.md).
 
+## Try it
+
+Every push to `main` builds test APKs. Open the repository's **Actions** tab, pick the latest **Android** run, and download **appchod-debug-apks** at the bottom of the page (you need to be signed in to GitHub). Unzip it and install `app-arm64-v8a-debug.apk` on your phone; Android will ask you to allow installing from your browser or file manager. These test builds are kept for 14 days.
+
 ## Build it
 
 You need JDK 21 and the Android SDK with platform `android-37.2`.

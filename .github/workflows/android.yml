@@ -56,3 +56,13 @@ jobs:
 
       - name: Build debug and release APKs
         run: ./gradlew :app:assembleDebug :app:assembleRelease
+
+      # Test builds to install by hand. Debug-signed, so they can't update a release build.
+      # Most phones need app-arm64-v8a-debug.apk.
+      - name: Save debug APKs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: appchod-debug-apks
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14
